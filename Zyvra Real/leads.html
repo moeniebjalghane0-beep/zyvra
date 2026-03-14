@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYVRA — AI Lead Generation for B2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#03030a;
+  --surface:#0d0d1a;
+  --surface2:#12121f;
+  --surface3:#18182a;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.1);
+  --cyan:#00d4ff;
+  --cyan2:#7ae8ff;
+  --gold:#c9a84c;
+  --white:#eeeef5;
+  --muted:rgba(238,238,245,0.42);
+  --muted2:rgba(238,238,245,0.2);
+  --font-d:'Syne',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:var(--font-b);overflow-x:hidden;cursor:none;}
+.cur{width:8px;height:8px;background:var(--cyan);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+.cur-r{width:32px;height:32px;border:1px solid rgba(0,212,255,.35);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.5;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.018) 1px,transparent 1px);background-size:70px 70px;pointer-events:none;z-index:0;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 7%;display:flex;align-items:center;justify-content:space-between;background:rgba(3,3,10,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-d);font-weight:800;font-size:20px;letter-spacing:.12em;color:var(--white);cursor:none;}
+.nav-btn{background:transparent;border:1px solid var(--cyan);color:var(--cyan);padding:9px 22px;border-radius:3px;font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:none;text-decoration:none;transition:background .3s,color .3s;}
+.nav-btn:hover{background:var(--cyan);color:var(--black);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 7% 100px;position:relative;z-index:2;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px);}
+.orb1{width:700px;height:700px;background:radial-gradient(circle,rgba(0,212,255,.06),transparent 70%);top:40%;left:30%;transform:translate(-50%,-50%);animation:ob 9s ease-in-out infinite;}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.05),transparent 70%);bottom:10%;right:5%;animation:ob2 12s ease-in-out infinite;}
+@keyframes ob{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-53%) scale(1.1);}}
+@keyframes ob2{0%,100%{opacity:.5;}50%{opacity:1;}}
+
+.hero-content{max-width:820px;position:relative;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);padding:7px 16px;border-radius:100px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:28px;opacity:0;animation:fu .9s ease .1s forwards;}
+.tag-dot{width:5px;height:5px;background:var(--cyan);border-radius:50%;animation:tdot 1.8s ease-in-out infinite;}
+@keyframes tdot{0%,100%{opacity:1;}50%{opacity:.2;}}
+h1{font-family:var(--font-d);font-size:clamp(3.4rem,7vw,6rem);font-weight:800;line-height:.98;letter-spacing:-.03em;margin-bottom:24px;opacity:0;animation:fu .9s ease .3s forwards;}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--cyan),var(--cyan2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-p{font-size:18px;color:var(--muted);line-height:1.75;margin-bottom:44px;font-weight:300;max-width:580px;opacity:0;animation:fu .9s ease .5s forwards;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fu .9s ease .7s forwards;}
+.btn-cyan{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--black);padding:15px 36px;border:none;border-radius:3px;font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:none;transition:transform .2s,box-shadow .3s;box-shadow:0 0 40px rgba(0,212,255,.2);text-decoration:none;display:inline-block;}
+.btn-cyan:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(0,212,255,.4);}
+.btn-ghost{color:var(--muted);padding:15px 36px;border:1px solid var(--border2);border-radius:3px;font-family:var(--font-d);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:none;transition:border-color .3s,color .3s;text-decoration:none;display:inline-block;}
+.btn-ghost:hover{border-color:rgba(255,255,255,.25);color:var(--white);}
+
+/* PROOF STRIP */
+.proof{display:flex;gap:56px;margin-top:72px;padding-top:56px;border-top:1px solid var(--border);flex-wrap:wrap;opacity:0;animation:fu .9s ease .9s forwards;}
+.proof-stat .val{font-family:var(--font-d);font-size:2.4rem;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:5px;}
+.proof-stat .lbl{font-size:12px;color:var(--muted);letter-spacing:.04em;}
+@keyframes fu{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* MARQUEE */
+.mq{padding:18px 0;background:rgba(0,212,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;white-space:nowrap;position:relative;z-index:2;}
+.mq-t{display:inline-block;animation:mq 22s linear infinite;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.mq-i{display:inline-block;font-family:var(--font-d);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);padding:0 48px;}
+.mq-dot{color:var(--cyan);margin-right:48px;}
+
+/* SECTIONS */
+section{position:relative;z-index:2;}
+.sec-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.sec-tag::before{content:'';width:24px;height:1px;background:var(--cyan);}
+.sec-c{justify-content:center;}.sec-c::before{display:none;}
+h2{font-family:var(--font-d);font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.08;letter-spacing:-.025em;}
+
+/* HOW */
+.how{padding:100px 7%;background:var(--surface);}
+.how-head{text-align:center;margin-bottom:72px;}
+.how-head p{color:var(--muted);margin-top:14px;font-weight:300;}
+.pipeline{position:relative;}
+.pipe-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
+.pipe-steps::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.25),transparent);}
+.pipe-step{text-align:center;padding:0 16px;}
+.pipe-num{width:72px;height:72px;border:1px solid rgba(0,212,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative;z-index:1;background:var(--black);transition:border-color .4s,box-shadow .4s,background .4s;}
+.pipe-step:hover .pipe-num{border-color:var(--cyan);background:rgba(0,212,255,.06);box-shadow:0 0 30px rgba(0,212,255,.15);}
+.pipe-icon{color:var(--cyan);}
+.pipe-step h4{font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:8px;}
+.pipe-step p{font-size:12px;color:var(--muted);font-weight:300;line-height:1.6;}
+.pipe-arrow{color:rgba(0,212,255,.3);position:absolute;top:22px;font-size:20px;}
+
+/* RESULTS */
+.results{padding:100px 7%;}
+.res-head{text-align:center;margin-bottom:72px;}
+.res-head p{color:var(--muted);margin-top:14px;font-weight:300;}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-bottom:60px;}
+.rc{background:var(--surface);padding:40px 32px;text-align:center;transition:background .3s;}
+.rc:hover{background:var(--surface2);}
+.rc-num{font-family:var(--font-d);font-size:3rem;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:8px;}
+.rc-lbl{font-size:13px;color:var(--muted);font-weight:300;line-height:1.5;}
+
+/* WHO */
+.who{padding:100px 7%;background:var(--surface);}
+.who-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.who-content h2{margin-bottom:20px;}
+.who-content p{color:var(--muted);font-weight:300;line-height:1.8;font-size:15px;margin-bottom:36px;}
+.who-list{list-style:none;}
+.who-list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start;font-size:14px;}
+.who-list li:last-child{border:none;}
+.wck{width:20px;height:20px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.who-visual{display:flex;flex-direction:column;gap:12px;}
+.email-preview{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:22px 26px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
+.email-preview:hover{border-color:rgba(0,212,255,.2);transform:translateX(4px);}
+.email-preview::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:var(--cyan);opacity:.4;}
+.ep-from{font-size:11px;color:var(--muted);margin-bottom:4px;letter-spacing:.03em;}
+.ep-subj{font-size:13px;font-weight:600;margin-bottom:6px;}
+.ep-body{font-size:12px;color:var(--muted);line-height:1.55;}
+.ep-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-top:10px;}
+.ep-tag-open{background:rgba(0,212,255,.1);color:var(--cyan);}
+.ep-tag-reply{background:rgba(34,197,94,.1);color:#22c55e;}
+.ep-tag-booked{background:rgba(201,168,76,.1);color:var(--gold);}
+
+/* PRICING */
+.pricing{padding:100px 7%;}
+.pricing-head{text-align:center;margin-bottom:64px;}
+.pricing-card{max-width:580px;margin:0 auto;background:var(--surface);border:1px solid var(--border2);border-radius:12px;overflow:hidden;position:relative;}
+.pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);}
+.pc-top{padding:44px;border-bottom:1px solid var(--border);}
+.pc-top h3{font-family:var(--font-d);font-size:1.4rem;font-weight:700;margin-bottom:8px;}
+.pc-top p{color:var(--muted);font-size:14px;font-weight:300;}
+.price-row{display:flex;align-items:baseline;gap:6px;margin:28px 0 8px;}
+.p-main{font-family:var(--font-d);font-size:3.6rem;font-weight:800;color:var(--cyan);line-height:1;}
+.p-sub{font-size:13px;color:var(--muted);}
+.p-note{font-size:13px;color:var(--muted);font-weight:300;}
+.pc-feat{padding:36px 44px;}
+.pf{list-style:none;}
+.pf li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.pf li:last-child{border:none;}
+.pf-ck{color:var(--cyan);flex-shrink:0;}
+.pc-cta{padding:0 44px 44px;}
+
+/* CONTACT */
+.contact{padding:100px 7%;position:relative;overflow:hidden;z-index:2;}
+.c-orb{position:absolute;width:800px;height:400px;background:radial-gradient(ellipse,rgba(0,212,255,.04),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.contact-inner{max-width:640px;margin:0 auto;text-align:center;}
+.contact-inner h2{margin-bottom:16px;}
+.contact-inner>p{color:var(--muted);font-weight:300;margin-bottom:52px;line-height:1.7;font-size:15px;}
+.fw{background:var(--surface);border:1px solid var(--border2);padding:48px;border-radius:4px;text-align:left;position:relative;overflow:hidden;}
+.fw::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:9px;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--white);padding:13px 16px;border-radius:3px;font-family:var(--font-b);font-size:14px;transition:border-color .3s;outline:none;resize:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(0,212,255,.35);}
+.fg select option{background:var(--surface2);}
+.fg textarea{height:110px;line-height:1.6;}
+.fsub{width:100%;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:var(--black);padding:15px;border:none;border-radius:3px;font-family:var(--font-d);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:transform .2s,box-shadow .3s;box-shadow:0 0 40px rgba(0,212,255,.15);margin-top:6px;}
+.fsub:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(0,212,255,.35);}
+.fsuccess{display:none;text-align:center;padding:36px;}
+.fsuccess .fck{width:60px;height:60px;background:rgba(0,212,255,.08);border:1px solid var(--cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.fsuccess h3{font-family:var(--font-d);font-size:1.3rem;font-weight:700;margin-bottom:10px;}
+.fsuccess p{color:var(--muted);font-weight:300;font-size:14px;}
+
+footer{border-top:1px solid var(--border);padding:32px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;position:relative;z-index:2;}
+.foot-logo{font-family:var(--font-d);font-weight:800;font-size:15px;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:8px;}
+footer p{font-size:12px;color:var(--muted2);}
+.foot-link{color:var(--muted2);text-decoration:none;font-size:12px;transition:color .3s;cursor:none;}
+.foot-link:hover{color:var(--cyan);}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+.rv-d1{transition-delay:.1s;}.rv-d2{transition-delay:.2s;}.rv-d3{transition-delay:.3s;}
+
+@media(max-width:900px){
+  .pipe-steps{grid-template-columns:1fr 1fr;gap:32px;}
+  .pipe-steps::before{display:none;}
+  .res-grid{grid-template-columns:1fr 1fr;}
+  .who-inner{grid-template-columns:1fr;}
+  .fr{grid-template-columns:1fr;}
+  .hero,.how,.results,.who,.pricing,.contact{padding:80px 5%;}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<nav>
+  <a href="/" class="logo">
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.2)" stroke-width="1"/><path d="M7 20L11 12L15 17L19 9L25 20" stroke="#00d4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="12" r="1.8" fill="#00d4ff"/><circle cx="19" cy="9" r="1.8" fill="#00d4ff"/></svg>
+    ZYVRA
+  </a>
+  <a href="#contact" class="nav-btn">Get started</a>
+</nav>
+
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="tag-dot"></span>For B2B businesses</div>
+    <h1>10–20 qualified<br>calls. <em>Every month.</em><br>Automated.</h1>
+    <p class="hero-p">We build a fully automated outbound system that finds your ideal clients, sends AI-personalised outreach, and books qualified sales calls directly into your calendar — while you sleep.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-cyan">Start generating leads</a>
+      <a href="#how" class="btn-ghost">How it works</a>
+    </div>
+    <div class="proof">
+      <div class="proof-stat"><div class="val">500+</div><div class="lbl">Prospects reached monthly</div></div>
+      <div class="proof-stat"><div class="val">10–20</div><div class="lbl">Booked calls per month</div></div>
+      <div class="proof-stat"><div class="val">100%</div><div class="lbl">Automated outreach</div></div>
+      <div class="proof-stat"><div class="val">€0</div><div class="lbl">Ad spend needed</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq"><div class="mq-t">
+  <span class="mq-i">Marketing Agencies <span class="mq-dot">✦</span></span>
+  <span class="mq-i">SaaS Companies <span class="mq-dot">✦</span></span>
+  <span class="mq-i">Recruitment Firms <span class="mq-dot">✦</span></span>
+  <span class="mq-i">Business Coaches <span class="mq-dot">✦</span></span>
+  <span class="mq-i">Consultancies <span class="mq-dot">✦</span></span>
+  <span class="mq-i">B2B Service Businesses <span class="mq-dot">✦</span></span>
+  <span class="mq-i">Marketing Agencies <span class="mq-dot">✦</span></span>
+  <span class="mq-i">SaaS Companies <span class="mq-dot">✦</span></span>
+  <span class="mq-i">Recruitment Firms <span class="mq-dot">✦</span></span>
+  <span class="mq-i">Business Coaches <span class="mq-dot">✦</span></span>
+  <span class="mq-i">Consultancies <span class="mq-dot">✦</span></span>
+  <span class="mq-i">B2B Service Businesses <span class="mq-dot">✦</span></span>
+</div></div>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="how-head rv">
+    <div class="sec-tag sec-c">The system</div>
+    <h2>Your automated pipeline.<br>Built once. Runs forever.</h2>
+    <p>From finding prospects to booking calls — every step is automated by AI.</p>
+  </div>
+  <div class="pipe-steps rv">
+    <div class="pipe-step">
+      <div class="pipe-num"><svg class="pipe-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="10" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M5 24c0-5 4-9 9-9s9 4 9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h4>Find prospects</h4>
+      <p>AI identifies 500+ ideal clients matching your exact criteria every month</p>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num"><svg class="pipe-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 8h20v14a2 2 0 01-2 2H6a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="1.5"/><path d="M4 8l10 8 10-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h4>Personalise</h4>
+      <p>Claude AI writes a unique opening line for every single prospect automatically</p>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num"><svg class="pipe-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M6 14l4 4L22 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 24c5.523 0 10-4.477 10-10S19.523 4 14 4 4 8.477 4 14s4.477 10 10 10z" stroke="currentColor" stroke-width="1.5"/></svg></div>
+      <h4>Send & follow up</h4>
+      <p>4-email sequences send automatically over 2 weeks — timed perfectly</p>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num"><svg class="pipe-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="4" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M9 14l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h4>Replies handled</h4>
+      <p>Interested replies get a fast response and a Calendly link to book a call</p>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num"><svg class="pipe-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="6" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 4v4M19 4v4M4 12h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 17h2M13 17h6M9 21h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h4>Calls booked</h4>
+      <p>Qualified meetings land in your calendar — you just show up and close</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results">
+  <div class="res-head rv">
+    <div class="sec-tag sec-c">Why it works</div>
+    <h2>Numbers that matter.</h2>
+    <p>No vanity metrics. Just the numbers that grow your business.</p>
+  </div>
+  <div class="res-grid rv">
+    <div class="rc"><div class="rc-num">500+</div><div class="rc-lbl">Targeted prospects reached every month</div></div>
+    <div class="rc"><div class="rc-num">3–5%</div><div class="rc-lbl">Average reply rate on personalised outreach</div></div>
+    <div class="rc"><div class="rc-num">10–20</div><div class="rc-lbl">Qualified calls booked per month</div></div>
+    <div class="rc"><div class="rc-num">0h</div><div class="rc-lbl">Of your time spent on prospecting</div></div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who">
+  <div class="who-inner">
+    <div class="who-content rv">
+      <div class="sec-tag">Who it's for</div>
+      <h2>Built for B2B businesses that need a consistent pipeline.</h2>
+      <p>If you sell a service to other businesses and need a reliable, scalable way to get in front of decision-makers every month — this is built for you.</p>
+      <ul class="who-list">
+        <li><div class="wck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5L8.5 2" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Marketing & creative agencies</li>
+        <li><div class="wck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5L8.5 2" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Business coaches & consultants</li>
+        <li><div class="wck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5L8.5 2" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>SaaS and tech companies</li>
+        <li><div class="wck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5L8.5 2" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Recruitment firms</li>
+        <li><div class="wck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5L8.5 2" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Any B2B service with a ticket value over €500</li>
+      </ul>
+    </div>
+    <div class="rv rv-d2">
+      <div class="who-visual">
+        <div class="email-preview">
+          <div class="ep-from">From: hello@zyvra.co → Sarah Chen, Marketing Director</div>
+          <div class="ep-subj">Quick question about Bloom Agency's client acquisition</div>
+          <div class="ep-body">Sarah, noticed Bloom recently expanded into fintech — most agencies we talk to in that space are still relying on referrals for 80%+ of revenue. Worth a 15-min chat?</div>
+          <span class="ep-tag ep-tag-open">Opened · 2 mins ago</span>
+        </div>
+        <div class="email-preview">
+          <div class="ep-from">Reply from Sarah Chen, Bloom Agency</div>
+          <div class="ep-subj">Re: Quick question about Bloom Agency's client acquisition</div>
+          <div class="ep-body">Hi, yes referrals are definitely our main channel right now. Would love to hear more about what you're doing. Are you free Thursday?</div>
+          <span class="ep-tag ep-tag-reply">Replied · Interested</span>
+        </div>
+        <div class="email-preview">
+          <div class="ep-from">Calendly · New booking confirmed</div>
+          <div class="ep-subj">Sarah Chen — Strategy Call — Thu 14:00</div>
+          <div class="ep-body">A new meeting has been added to your calendar. Sarah Chen from Bloom Agency has booked a 30-minute call.</div>
+          <span class="ep-tag ep-tag-booked">Call booked ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="pricing-head rv">
+    <div class="sec-tag sec-c">Pricing</div>
+    <h2>One retainer.<br>A full pipeline.</h2>
+  </div>
+  <div class="pricing-card rv rv-d1">
+    <div class="pc-top">
+      <h3>AI Lead Generation System</h3>
+      <p>Everything needed to build and run your automated outbound pipeline</p>
+      <div class="price-row"><div class="p-main">€1,500</div><div class="p-sub">/ month</div></div>
+      <div class="p-note">No setup fee. Cancel with 30 days notice.</div>
+    </div>
+    <div class="pc-feat">
+      <ul class="pf">
+        <li><svg class="pf-ck" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>500+ targeted prospects per month</li>
+        <li><svg class="pf-ck" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-personalised email for every prospect</li>
+        <li><svg class="pf-ck" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Full 4-step automated follow-up sequence</li>
+        <li><svg class="pf-ck" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Reply handling and Calendly integration</li>
+        <li><svg class="pf-ck" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly performance report</li>
+        <li><svg class="pf-ck" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#00d4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Continuous optimisation and A/B testing</li>
+      </ul>
+    </div>
+    <div class="pc-cta">
+      <a href="#contact" class="btn-cyan" style="display:block;text-align:center;">Start your pipeline</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="c-orb"></div>
+  <div class="contact-inner">
+    <div class="rv">
+      <div class="sec-tag sec-c">Get started</div>
+      <h2>Ready to fill your<br>calendar with leads?</h2>
+      <p>Fill in the form and we'll reach out within a few hours to map out your ideal client profile and get your pipeline running.</p>
+    </div>
+    <div class="fw rv rv-d1">
+      <div id="fc">
+        <div class="fr">
+          <div class="fg"><label>Your name</label><input type="text" id="fn" placeholder="Alex Johnson"></div>
+          <div class="fg"><label>Company name</label><input type="text" id="fb" placeholder="Your Company"></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><label>Email address</label><input type="email" id="fe" placeholder="alex@yourcompany.com"></div>
+          <div class="fg"><label>Monthly revenue</label>
+            <select id="fr2">
+              <option value="">Select range...</option>
+              <option>Under €5,000/month</option>
+              <option>€5,000 – €20,000/month</option>
+              <option>€20,000 – €50,000/month</option>
+              <option>Over €50,000/month</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>What do you sell and who do you sell to?</label><textarea id="fm" placeholder="e.g. We sell SEO services to ecommerce brands with €1M+ revenue. Our average client pays €3,000/month."></textarea></div>
+        <button class="fsub" onclick="submitF()">Start generating leads →</button>
+      </div>
+      <div class="fsuccess" id="fs">
+        <div class="fck"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 13l6 6L22 7" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>You're in the pipeline.</h3>
+        <p>We'll reach out within a few hours to discuss your ideal client profile and get your system set up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo"><svg width="16" height="16" viewBox="0 0 32 32" fill="none"><path d="M7 20L11 12L15 17L19 9L25 20" stroke="#00d4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ZYVRA</div>
+  <p>© 2026 ZYVRA · contact@zyvra.co</p>
+  <a href="/" class="foot-link">← Back to main site</a>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ar(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(ar);})();
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target);}});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
+function submitF(){
+  const n=document.getElementById('fn').value,e=document.getElementById('fe').value;
+  if(!n||!e){alert('Please enter your name and email.');return;}
+  document.getElementById('fc').style.display='none';
+  document.getElementById('fs').style.display='block';
+}
+</script>
+</body>
+</html>
